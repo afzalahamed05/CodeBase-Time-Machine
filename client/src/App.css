@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+--bg:#05010b;
+--panel:#10061f;
+--border:#2a1652;
+
+--purple1:#6d28d9;
+--purple2:#8b5cf6;
+--purple3:#a78bfa;
+
+--cyan:#22d3ee;
+
+--text:#efe9ff;
+--muted:#9b7fd1;
+}
+
+/* ===== ROOT LAYOUT FIX ===== */
+
+html,body,#root{
+height:100%;
+width:100%;
+margin:0;
+padding:0;
+overflow:hidden;
+background:var(--bg);
+font-family:Inter,sans-serif;
+color:var(--text);
+}
+
+.app{
+height:100%;
+width:100%;
+display:flex;
+flex-direction:column;
+}
+
+/* ===== TOPBAR ===== */
+
+.topbar{
+
+height:64px;
+
+display:flex;
+align-items:center;
+
+gap:14px;
+
+padding:0 22px;
+
+border-bottom:1px solid var(--border);
+
+background:
+linear-gradient(
+180deg,
+#16082c,
+#05010b
+);
+
+flex-shrink:0;
+}
+
+.title{
+font-size:17px;
+font-weight:600;
+}
+
+.title span{
+background:linear-gradient(90deg,var(--purple2),var(--cyan));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.input-wrapper{
+flex:1;
+}
+
+.input-wrapper input{
+
+width:80%;
+height:38px;
+
+background:#110528;
+
+border:1px solid var(--border);
+
+border-radius:10px;
+
+padding:0 12px;
+
+color:white;
+
+font-size:13px;
+
+font-family:JetBrains Mono;
+}
+
+.analyze-btn{
+
+height:38px;
+
+padding:0 20px;
+
+border-radius:10px;
+
+border:none;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+135deg,
+var(--purple1),
+var(--purple2)
+);
+
+font-weight:600;
+color:white;
+
+transition:all .15s;
+}
+
+.analyze-btn:hover{
+
+box-shadow:0 0 20px #8b5cf680;
+
+transform:translateY(-1px);
+}
+
+/* ===== MAIN WORKSPACE ===== */
+
+.workspace{
+
+flex:1;
+
+display:flex;
+
+width:100%;
+height:100%;
+min-height:0;
+}
+
+/* ===== GRAPH AREA ===== */
+
+.graph{
+
+flex:1;
+
+height:100%;
+width:100%;
+
+background:
+
+radial-gradient(circle at 15% 20%,#6d28d920,transparent),
+
+radial-gradient(circle at 85% 75%,#22d3ee20,transparent),
+
+#05010b;
+}
+
+/* VERY IMPORTANT FOR REACTFLOW */
+
+.graph .react-flow{
+height:100%;
+width:100%;
+}
+
+/* ===== PANEL ===== */
+
+.panel{
+
+width:340px;
+
+background:var(--panel);
+
+border-left:1px solid var(--border);
+
+display:flex;
+flex-direction:column;
+
+overflow:auto;
+}
+
+.panel-header{
+
+padding:18px;
+
+font-weight:600;
+
+border-bottom:1px solid var(--border);
+}
+
+.panel-path{
+
+padding:10px 18px;
+
+font-size:11px;
+
+font-family:JetBrains Mono;
+
+color:var(--muted);
+
+border-bottom:1px solid var(--border);
+
+word-break:break-all;
+}
+
+.detail{
+
+padding:18px;
+
+display:flex;
+flex-direction:column;
+
+gap:14px;
+
+border-bottom:1px solid var(--border);
+}
+
+.label{
+
+font-size:10px;
+
+letter-spacing:.1em;
+
+text-transform:uppercase;
+
+color:var(--muted);
+}
+
+.tag-list{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:6px;
+
+margin-top:6px;
+}
+
+.tag{
+
+font-family:JetBrains Mono;
+
+font-size:11px;
+
+background:#1b0937;
+
+border:1px solid #39206c;
+
+padding:4px 8px;
+
+border-radius:6px;
+}
+
+/* ===== AI TEXT ===== */
+
+.explanation{
+
+padding:18px;
+
+font-family:JetBrains Mono;
+
+font-size:12px;
+
+line-height:1.7;
+
+color:#cbbaff;
+}
+
+/* ===== REACTFLOW STYLE ===== */
+
+.react-flow__node{
+
+background:
+
+linear-gradient(
+135deg,
+#6d28d9,
+#8b5cf6
+);
+
+border:1px solid #a78bfa;
+
+border-radius:12px;
+
+color:white;
+
+font-weight:600;
+
+box-shadow:0 0 18px #8b5cf660;
+
+transition:all .15s;
+}
+
+.react-flow__node:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 30px #8b5cf6aa;
+}
+
+.react-flow__edge-path{
+
+stroke:url(#edgeGradient);
+
+stroke-width:2.2;
+}
+
+/* CONTROLS */
+
+.react-flow__controls{
+
+background:#14092a !important;
+
+border:1px solid var(--border) !important;
+
+border-radius:12px !important;
+}
+
+.react-flow__background{
+opacity:.35;
+}
